@@ -8,5 +8,19 @@ namespace ExercitiuLaborator12.Models
         : base(options)
         {
         }
+
+        public DbSet<Gym> Gyms { get; set; }
+        public DbSet<Membership> Memberships { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Membership>()
+                .HasOne(m => m.Gym)
+                .WithMany(g => g.Memberships)
+                .HasForeignKey(m => m.GymId)
+                .OnDelete(DeleteBehavior.Cascade);
+        }
     }
 }
